@@ -1,4 +1,4 @@
-package com.example.ecoprint;
+package com.duoc.ecoprint;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
