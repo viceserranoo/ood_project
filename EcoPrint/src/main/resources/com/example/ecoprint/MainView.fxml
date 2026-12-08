@@ -6,8 +6,6 @@
 <?import javafx.scene.text.*?>
 
 <BorderPane prefHeight="600.0" prefWidth="900.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.duoc.ecoprint.controller.EcoprintController">
-
-    <!-- ENCABEZADO SUPERIOR -->
     <top>
         <VBox spacing="10.0" styleClass="header-panel" BorderPane.alignment="CENTER">
             <children>
@@ -23,7 +21,6 @@
                     </children>
                 </HBox>
 
-                <!-- BARRA DE BÚSQUEDA Y FILTRADO (RF3) -->
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                     <children>
                         <Label text="Buscar:" />
@@ -37,7 +34,6 @@
         </VBox>
     </top>
 
-    <!-- TABLA PRINCIPAL DE DATOS (RF2) -->
     <center>
         <VBox spacing="10.0" BorderPane.alignment="CENTER">
             <children>
@@ -60,7 +56,6 @@
         </VBox>
     </center>
 
-    <!-- BARRA INFERIOR DE BOTONES DE ACCIÓN (RF4, RF5, R1) -->
     <bottom>
         <HBox alignment="CENTER_RIGHT" spacing="15.0" BorderPane.alignment="CENTER">
             <children>

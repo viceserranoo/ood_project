@@ -8,7 +8,6 @@
     <children>
         <Label styleClass="title-label-sub" text="Registro y Edición de Orden de Impresión" />
 
-        <!-- SECCIÓN CLIENTE -->
         <GridPane hgap="10.0" vgap="10.0">
             <children>
                 <Label text="Cliente Existente:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
@@ -35,7 +34,6 @@
          </rowConstraints>
         </GridPane>
 
-        <!-- SECCIÓN DETALLES DE LA ORDEN -->
         <GridPane hgap="10.0" vgap="10.0">
             <children>
                 <Label text="Código Orden:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
@@ -71,7 +69,6 @@
          </rowConstraints>
         </GridPane>
 
-        <!-- CAMPOS ESPECÍFICOS DOCUMENTO (RF6) -->
         <VBox fx:id="panelDocumento" spacing="10.0" styleClass="sub-panel">
             <children>
                 <Label style="-fx-font-weight: bold;" text="Opciones de Documento" />
@@ -95,10 +92,9 @@
             </children>
         </VBox>
 
-        <!-- CAMPOS ESPECÍFICOS AFICHE (RF6) -->
         <VBox fx:id="panelAfiche" disable="true" managed="false" spacing="10.0" styleClass="sub-panel" visible="false">
             <children>
-                <Label style="-fx-font-weight: bold;" text="🖼️ Opciones de Afiche" />
+                <Label style="-fx-font-weight: bold;" text="Opciones de Afiche" />
                 <GridPane hgap="10.0" vgap="8.0">
                     <children>
                         <Label text="Tamaño:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
@@ -119,11 +115,10 @@
             </children>
         </VBox>
 
-        <!-- BOTONES DE ACCIÓN -->
         <HBox alignment="CENTER_RIGHT" spacing="15.0">
             <children>
                 <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#handleCancelar" styleClass="btn-secondary" text="Cancelar" />
-                <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#handleGuardar" styleClass="btn-primary" text="💾 Guardar Orden" />
+                <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#handleGuardar" styleClass="btn-primary" text="Guardar Orden" />
             </children>
         </HBox>
     </children>
