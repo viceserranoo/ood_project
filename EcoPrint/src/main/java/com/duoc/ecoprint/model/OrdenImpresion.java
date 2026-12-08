@@ -1,36 +1,25 @@
 package com.duoc.ecoprint.model;
 
+import java.util.Objects;
+
 public abstract class OrdenImpresion implements Resumible {
-    private String id;
+
     private String codigo;
     private String descripcion;
-    private int cantidad_copias;
+    private int cantidadCopias;
     private String estado;
-    private String tipoEstado;
-    private double valorTotal;
     private Cliente cliente;
 
-    public OrdenImpresion(String id, String codigo, String descripcion, int cantidad_copias, String estado, String tipoEstado, double valorTotal, Cliente cliente) {
-        this.id = id;
-        this.codigo = codigo;
-        this.descripcion = descripcion;
-        this.cantidad_copias = cantidad_copias;
-        this.estado = estado;
-        this.tipoEstado = tipoEstado;
-        this.valorTotal = valorTotal;
-        this.cliente = cliente;
-    }
-
     public OrdenImpresion() {
-        this("","","",0,"","",0,new Cliente());
+        this("", "", 1, "Pendiente", null);
     }
 
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
+    public OrdenImpresion(String codigo, String descripcion, int cantidadCopias, String estado, Cliente cliente) {
+        setCodigo(codigo);
+        setDescripcion(descripcion);
+        setCantidadCopias(cantidadCopias);
+        this.estado = (estado != null && !estado.trim().isEmpty()) ? estado.trim() : "Pendiente";
+        this.cliente = cliente;
     }
 
     public String getCodigo() {
@@ -38,8 +27,10 @@ public abstract class OrdenImpresion implements Resumible {
     }
 
     public void setCodigo(String codigo) {
-        if (codigo == null || !codigo.equals("IMP-")){
-            throw new IllegalArgumentException("El ocdigo debe tener el formato IMP-0000.");
+        if (codigo != null && !codigo.trim().isEmpty()) {
+            this.codigo = codigo.trim().toUpperCase();
+        } else {
+            this.codigo = "";
         }
     }
 
@@ -48,18 +39,22 @@ public abstract class OrdenImpresion implements Resumible {
     }
 
     public void setDescripcion(String descripcion) {
-        if (descripcion == null){
-            throw new IllegalArgumentException("La descripción no puede estar vacia.");
+        if (descripcion != null && !descripcion.trim().isEmpty()) {
+            this.descripcion = descripcion.trim();
+        } else {
+            this.descripcion = "";
         }
     }
 
-    public int getCantidad_copias() {
-        return cantidad_copias;
+    public int getCantidadCopias() {
+        return cantidadCopias;
     }
 
-    public void setCantidad_copias(int cantidad_copias) {
-        if (cantidad_copias < 1 || cantidad_copias > 100){
-            throw new IllegalArgumentException("La cantidad de copias solo pueden ser de 1 y 100.");
+    public void setCantidadCopias(int cantidadCopias) {
+        if (cantidadCopias >= 1 && cantidadCopias <= 100) {
+            this.cantidadCopias = cantidadCopias;
+        } else {
+            this.cantidadCopias = 1;
         }
     }
 
@@ -68,23 +63,9 @@ public abstract class OrdenImpresion implements Resumible {
     }
 
     public void setEstado(String estado) {
-        this.estado = estado;
-    }
-
-    public String getTipoEstado() {
-        return tipoEstado;
-    }
-
-    public void setTipoEstado(String tipoEstado) {
-        this.tipoEstado = tipoEstado;
-    }
-
-    public double getValorTotal() {
-        return valorTotal;
-    }
-
-    public void setValorTotal(double valorTotal) {
-        this.valorTotal = valorTotal;
+        if (estado != null && !estado.trim().isEmpty()) {
+            this.estado = estado.trim();
+        }
     }
 
     public Cliente getCliente() {
@@ -95,9 +76,36 @@ public abstract class OrdenImpresion implements Resumible {
         this.cliente = cliente;
     }
 
+    public void avanzarEstado() {
+        if ("Pendiente".equalsIgnoreCase(this.estado)) {
+            this.estado = "En proceso";
+        } else if ("En proceso".equalsIgnoreCase(this.estado)) {
+            this.estado = "Finalizada";
+        } else {
+            throw new IllegalStateException("La orden " + this.codigo + " ya se encuentra Finalizada y no puede avanzar más.");
+        }
+    }
+
+    public boolean editableOEliminable() {
+        return !"Finalizada".equalsIgnoreCase(this.estado);
+    }
+
+    @Override
     public abstract int calcularValor();
 
+    @Override
     public abstract String obtenerResumen();
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        OrdenImpresion orden = (OrdenImpresion) o;
+        return Objects.equals(codigo, orden.codigo);
+    }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(codigo);
+    }
 }

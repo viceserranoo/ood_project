@@ -1,30 +1,21 @@
 package com.duoc.ecoprint.model;
 
+import java.util.Objects;
+
 public class Cliente {
-    private String id;
+
     private String codigo;
     private String nombre;
-    private String rut;
     private String correo;
 
-    public Cliente(String id, String codigo, String nombre, String rut, String correo) {
-        this.id = id;
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.rut = rut;
-        this.correo = correo;
-    }
-
     public Cliente() {
-        this("","","","","");
+        this("", "", "");
     }
 
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
+    public Cliente(String codigo, String nombre, String correo) {
+        setCodigo(codigo);
+        setNombre(nombre);
+        setCorreo(correo);
     }
 
     public String getCodigo() {
@@ -32,26 +23,23 @@ public class Cliente {
     }
 
     public void setCodigo(String codigo) {
-        if (codigo == null || !codigo.equals("CLI-")) {
-            throw new IllegalArgumentException("El ocdigo debe tener el formato CLI-0000.");
+        if (codigo != null && !codigo.trim().isEmpty()) {
+            this.codigo = codigo.trim();
+        } else {
+            this.codigo = "";
         }
     }
+
     public String getNombre() {
         return nombre;
     }
 
     public void setNombre(String nombre) {
-        if (nombre == null){
-            throw new IllegalArgumentException("El nombre no puede estar vacio.");
+        if (nombre != null && !nombre.trim().isEmpty()) {
+            this.nombre = nombre.trim();
+        } else {
+            this.nombre = "";
         }
-    }
-
-    public String getRut() {
-        return rut;
-    }
-
-    public void setRut(String rut) {
-        this.rut = rut;
     }
 
     public String getCorreo() {
@@ -59,19 +47,31 @@ public class Cliente {
     }
 
     public void setCorreo(String correo) {
-        if (correo == null || !correo.equals(correo + "@gmail.com")){
-            throw new IllegalArgumentException("El formato del correo no es valido.");
+        if (correo != null && !correo.trim().isEmpty()) {
+            this.correo = correo.trim();
+        } else {
+            this.correo = "";
         }
     }
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Cliente cliente = (Cliente) o;
+        return Objects.equals(codigo, cliente.codigo);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(codigo);
+    }
+
+    @Override
     public String toString() {
-        return "Cliente{" +
-                "id='" + id + '\'' +
-                ", codigo='" + codigo + '\'' +
-                ", nombre='" + nombre + '\'' +
-                ", rut='" + rut + '\'' +
-                ", correo='" + correo + '\'' +
-                '}';
+        if (codigo == null || codigo.isEmpty()) {
+            return nombre;
+        }
+        return nombre + " (" + codigo + ")";
     }
 }
