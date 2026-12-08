@@ -1,60 +1,57 @@
 package com.duoc.ecoprint.model;
 
-public abstract class Documento extends OrdenImpresion {
-    public static final String MOD_BN = "Blanco y Negro";
-    public static final String MOD_COLOR = "Color";
+public class Documento extends OrdenImpresion {
 
-    private int numPaginas;
-    private String modalidad;
-
-    public Documento(String id, String codigo, String descripcion, int cantidad_copias, String estado, String tipoEstado, double valorTotal, Cliente cliente, int numPaginas, String modalidad) {
-        super(id, codigo, descripcion, cantidad_copias, estado, tipoEstado, valorTotal, cliente);
-        this.numPaginas = numPaginas;
-        this.modalidad = modalidad;
-    }
+    private int numeroPaginas;
+    private boolean color;
 
     public Documento() {
-        this("","","",0,"","",0,new Cliente(),0,"");
+        super();
+        this.numeroPaginas = 1;
+        this.color = false;
     }
 
-    public int getNumPaginas() {
-        return numPaginas;
+    public Documento(String codigo, String descripcion, int cantidadCopias, String estado, Cliente cliente, int numeroPaginas, boolean color) {
+        super(codigo, descripcion, cantidadCopias, estado, cliente);
+        setNumeroPaginas(numeroPaginas);
+        this.color = color;
     }
 
-    public void setNumPaginas(int numPaginas) {
-        if (numPaginas < 1 || numPaginas > 500){
-            throw new IllegalArgumentException("La cantidad de hojas solo pueden ser de 1 y 500.");
+    public int getNumeroPaginas() {
+        return numeroPaginas;
+    }
+
+    public void setNumeroPaginas(int numeroPaginas) {
+        if (numeroPaginas >= 1 && numeroPaginas <= 500) {
+            this.numeroPaginas = numeroPaginas;
+        } else {
+            this.numeroPaginas = 1;
         }
-        this.numPaginas = numPaginas;
     }
 
-    public String getModalidad() {
-        return modalidad;
+    public boolean isColor() {
+        return color;
     }
 
-    public void setModalidad(String modalidad) {
-        if (!MOD_BN.equalsIgnoreCase(modalidad) && !MOD_COLOR.equalsIgnoreCase(modalidad)) {
-            throw new IllegalArgumentException("La modalidad es inválida, use 'Blanco y negro' o 'Color'.");
-        }
-        this.modalidad = MOD_COLOR.equalsIgnoreCase(modalidad) ? MOD_COLOR : MOD_BN;
+    public void setColor(boolean color) {
+        this.color = color;
     }
 
     @Override
     public int calcularValor() {
-        int tarifa = MOD_COLOR.equalsIgnoreCase(modalidad) ? 150 : 50;
-        return getCantidad_copias() * numPaginas * tarifa;
+        int tarifaPorPagina = this.color ? 150 : 50;
+        return getCantidadCopias() * this.numeroPaginas * tarifaPorPagina;
     }
 
     @Override
     public String obtenerResumen() {
-        return "Documento " + getCodigo() + ":\n" + "Copias: " + getCantidad_copias() +
-               "\nNum Paginas: " + numPaginas +
-                "\nModalidad: " + getModalidad() +
-                "\nTotal: " + calcularValor();
-    }
-
-    @Override
-    public String getTipo(){
-        return "Documento";
+        String modalidad = this.color ? "Color ($150/pág)" : "Blanco y Negro ($50/pág)";
+        return String.format("Documento [Código: %s | Cliente: %s | Copias: %d | Páginas: %d | Modalidad: %s | Total: $%d]",
+                getCodigo(),
+                (getCliente() != null ? getCliente().getNombre() : "Sin Cliente"),
+                getCantidadCopias(),
+                this.numeroPaginas,
+                modalidad,
+                calcularValor());
     }
 }

@@ -1,40 +1,25 @@
 package com.duoc.ecoprint.model;
 
-public abstract class OrdenImpresion implements Resumible {
-    public static final String ESTADO_PENDIENTE = "Pendiente";
-    public static final String ESTADO_EN_PROCESO = "En proceso";
-    public static final String ESTADO_FINALIZADA = "Finalizada";
+import java.util.Objects;
 
-    private String id;
+public abstract class OrdenImpresion implements Resumible {
+
     private String codigo;
     private String descripcion;
-    private int cantidad_copias;
+    private int cantidadCopias;
     private String estado;
-    private String tipoEstado;
-    private double valorTotal;
     private Cliente cliente;
 
-    public OrdenImpresion(String id, String codigo, String descripcion, int cantidad_copias, String estado, String tipoEstado, double valorTotal, Cliente cliente) {
-        this.id = id;
-        this.codigo = codigo;
-        this.descripcion = descripcion;
-        this.cantidad_copias = cantidad_copias;
-        this.estado = estado;
-        this.tipoEstado = tipoEstado;
-        this.valorTotal = valorTotal;
-        this.cliente = cliente;
-    }
-
     public OrdenImpresion() {
-        this("","","",0,"","",0,new Cliente());
+        this("", "", 1, "Pendiente", null);
     }
 
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
+    public OrdenImpresion(String codigo, String descripcion, int cantidadCopias, String estado, Cliente cliente) {
+        setCodigo(codigo);
+        setDescripcion(descripcion);
+        setCantidadCopias(cantidadCopias);
+        this.estado = (estado != null && !estado.trim().isEmpty()) ? estado.trim() : "Pendiente";
+        this.cliente = cliente;
     }
 
     public String getCodigo() {
@@ -42,10 +27,13 @@ public abstract class OrdenImpresion implements Resumible {
     }
 
     public void setCodigo(String codigo) {
-        if (codigo == null || !codigo.equals("IMP-")){
-            throw new IllegalArgumentException("El ocdigo debe tener el formato IMP-0000.");
+        if (codigo != null && codigo.matches("^IMP-\\d{4}$")) {
+            this.codigo = codigo.trim();
+        } else if (codigo != null && !codigo.trim().isEmpty()) {
+            this.codigo = codigo.trim();
+        } else {
+            this.codigo = "";
         }
-        this.codigo = codigo;
     }
 
     public String getDescripcion() {
@@ -53,21 +41,23 @@ public abstract class OrdenImpresion implements Resumible {
     }
 
     public void setDescripcion(String descripcion) {
-        if (descripcion == null){
-            throw new IllegalArgumentException("La descripción no puede estar vacia.");
+        if (descripcion != null && !descripcion.trim().isEmpty()) {
+            this.descripcion = descripcion.trim();
+        } else {
+            this.descripcion = "";
         }
-        this.descripcion = descripcion;
     }
 
-    public int getCantidad_copias() {
-        return cantidad_copias;
+    public int getCantidadCopias() {
+        return cantidadCopias;
     }
 
-    public void setCantidad_copias(int cantidad_copias) {
-        if (cantidad_copias < 1 || cantidad_copias > 100){
-            throw new IllegalArgumentException("La cantidad de copias solo pueden ser de 1 y 100.");
+    public void setCantidadCopias(int cantidadCopias) {
+        if (cantidadCopias >= 1 && cantidadCopias <= 100) {
+            this.cantidadCopias = cantidadCopias;
+        } else {
+            this.cantidadCopias = 1;
         }
-        this.cantidad_copias = cantidad_copias;
     }
 
     public String getEstado() {
@@ -75,27 +65,9 @@ public abstract class OrdenImpresion implements Resumible {
     }
 
     public void setEstado(String estado) {
-        if (!ESTADO_PENDIENTE.equals(estado) && !ESTADO_EN_PROCESO.equals(estado) && !ESTADO_FINALIZADA.equals(estado))
-        {
-            throw new IllegalArgumentException("Estado no válido: " + estado);
+        if (estado != null && !estado.trim().isEmpty()) {
+            this.estado = estado.trim();
         }
-        this.estado = estado;
-    }
-
-    public String getTipoEstado() {
-        return tipoEstado;
-    }
-
-    public void setTipoEstado(String tipoEstado) {
-        this.tipoEstado = tipoEstado;
-    }
-
-    public double getValorTotal() {
-        return valorTotal;
-    }
-
-    public void setValorTotal(double valorTotal) {
-        this.valorTotal = valorTotal;
     }
 
     public Cliente getCliente() {
@@ -103,30 +75,22 @@ public abstract class OrdenImpresion implements Resumible {
     }
 
     public void setCliente(Cliente cliente) {
-        if (cliente == null){
-            throw new IllegalArgumentException("Toda orden debe tener un cliente al menos.");
-        }
         this.cliente = cliente;
     }
 
-    public abstract int calcularValor();
-
+    @Override
     public abstract String obtenerResumen();
 
-    public abstract String getTipo();
-
-    public void avanzarEstado() {
-        if (ESTADO_PENDIENTE.equals(this.estado)) {
-            this.estado = ESTADO_EN_PROCESO;
-        } else if (ESTADO_EN_PROCESO.equals(this.estado)) {
-            this.estado = ESTADO_FINALIZADA;
-        } else {
-            throw new IllegalStateException("La orden ya está Finalizada y no puede avanzar más.");
-        }
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        OrdenImpresion orden = (OrdenImpresion) o;
+        return Objects.equals(codigo, orden.codigo);
     }
 
-    public boolean editableOeliminable(){
-        return ESTADO_FINALIZADA.equals(this.estado);
+    @Override
+    public int hashCode() {
+        return Objects.hash(codigo);
     }
-
 }
