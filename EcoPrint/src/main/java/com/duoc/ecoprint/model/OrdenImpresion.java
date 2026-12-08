@@ -27,10 +27,8 @@ public abstract class OrdenImpresion implements Resumible {
     }
 
     public void setCodigo(String codigo) {
-        if (codigo != null && codigo.matches("^IMP-\\d{4}$")) {
-            this.codigo = codigo.trim();
-        } else if (codigo != null && !codigo.trim().isEmpty()) {
-            this.codigo = codigo.trim();
+        if (codigo != null && !codigo.trim().isEmpty()) {
+            this.codigo = codigo.trim().toUpperCase();
         } else {
             this.codigo = "";
         }
@@ -77,6 +75,23 @@ public abstract class OrdenImpresion implements Resumible {
     public void setCliente(Cliente cliente) {
         this.cliente = cliente;
     }
+
+    public void avanzarEstado() {
+        if ("Pendiente".equalsIgnoreCase(this.estado)) {
+            this.estado = "En proceso";
+        } else if ("En proceso".equalsIgnoreCase(this.estado)) {
+            this.estado = "Finalizada";
+        } else {
+            throw new IllegalStateException("La orden " + this.codigo + " ya se encuentra Finalizada y no puede avanzar más.");
+        }
+    }
+
+    public boolean editableOEliminable() {
+        return !"Finalizada".equalsIgnoreCase(this.estado);
+    }
+
+    @Override
+    public abstract int calcularValor();
 
     @Override
     public abstract String obtenerResumen();
