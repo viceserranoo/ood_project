@@ -1,14 +1,133 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
+<VBox spacing="15.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.duoc.ecoprint.controller.OrdenFormController">
+    <children>
+        <Label styleClass="title-label-sub" text="Registro y Edición de Orden de Impresión" />
 
-</AnchorPane>
+        <!-- SECCIÓN CLIENTE -->
+        <GridPane hgap="10.0" vgap="10.0">
+            <children>
+                <Label text="Cliente Existente:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="cmbCliente" prefWidth="300.0" promptText="-- Seleccionar Cliente --" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Nuevo Cliente RUT/Cód:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtClienteCodigo" promptText="CLI-0001" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Nombre Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="txtClienteNombre" promptText="Juan Pérez" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label text="Correo Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="txtClienteCorreo" promptText="juan.perez@empresa.cl" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            </children>
+         <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+        </GridPane>
+
+        <!-- SECCIÓN DETALLES DE LA ORDEN -->
+        <GridPane hgap="10.0" vgap="10.0">
+            <children>
+                <Label text="Código Orden:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtCodigoOrden" promptText="IMP-0001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextArea fx:id="txtDescripcion" prefRowCount="2" promptText="Detalles del trabajo de impresión..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Cantidad Copias (1-100):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <Spinner fx:id="spnCopias" editable="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label text="Tipo de Trabajo:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <HBox spacing="15.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                    <children>
+                        <RadioButton fx:id="rbDocumento" mnemonicParsing="false" selected="true" text="Documento">
+                            <toggleGroup>
+                                <ToggleGroup fx:id="tgTipoTrabajo" />
+                            </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="rbAfiche" mnemonicParsing="false" text="Afiche" toggleGroup="$tgTipoTrabajo" />
+                    </children>
+                </HBox>
+            </children>
+         <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+        </GridPane>
+
+        <!-- CAMPOS ESPECÍFICOS DOCUMENTO (RF6) -->
+        <VBox fx:id="panelDocumento" spacing="10.0" styleClass="sub-panel">
+            <children>
+                <Label style="-fx-font-weight: bold;" text="Opciones de Documento" />
+                <GridPane hgap="10.0" vgap="8.0">
+                    <children>
+                        <Label text="Número Páginas (1-500):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <Spinner fx:id="spnPaginas" editable="true" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Modalidad Color:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="cmbModalidadColor" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    </children>
+               <columnConstraints>
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+                </GridPane>
+            </children>
+        </VBox>
+
+        <!-- CAMPOS ESPECÍFICOS AFICHE (RF6) -->
+        <VBox fx:id="panelAfiche" disable="true" managed="false" spacing="10.0" styleClass="sub-panel" visible="false">
+            <children>
+                <Label style="-fx-font-weight: bold;" text="🖼️ Opciones de Afiche" />
+                <GridPane hgap="10.0" vgap="8.0">
+                    <children>
+                        <Label text="Tamaño:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="cmbTamano" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Acabado:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="cmbAcabado" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    </children>
+               <columnConstraints>
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+                </GridPane>
+            </children>
+        </VBox>
+
+        <!-- BOTONES DE ACCIÓN -->
+        <HBox alignment="CENTER_RIGHT" spacing="15.0">
+            <children>
+                <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#handleCancelar" styleClass="btn-secondary" text="Cancelar" />
+                <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#handleGuardar" styleClass="btn-primary" text="💾 Guardar Orden" />
+            </children>
+        </HBox>
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+</VBox>

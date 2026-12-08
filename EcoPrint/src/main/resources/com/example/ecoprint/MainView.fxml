@@ -3,12 +3,75 @@
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<VBox alignment="CENTER" prefHeight="565.0" prefWidth="545.0" spacing="20.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="com.example.ecoprint.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
+<BorderPane prefHeight="600.0" prefWidth="900.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.duoc.ecoprint.controller.EcoprintController">
 
-    <Label fx:id="welcomeText" />
-    <Button onAction="#onHelloButtonClick" text="Hello!" />
-</VBox>
+    <!-- ENCABEZADO SUPERIOR -->
+    <top>
+        <VBox spacing="10.0" styleClass="header-panel" BorderPane.alignment="CENTER">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                    <children>
+                        <Label prefHeight="30.0" prefWidth="286.0" styleClass="title-label" text="EcoPrint - Gestión de Órdenes de Impresión">
+                            <font>
+                                <Font name="System Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnNuevaOrden" mnemonicParsing="false" onAction="#handleNuevaOrden" styleClass="btn-primary" text="+ Nueva Orden" />
+                    </children>
+                </HBox>
+
+                <!-- BARRA DE BÚSQUEDA Y FILTRADO (RF3) -->
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Buscar:" />
+                        <TextField fx:id="txtBuscar" promptText="Filtrar por código (IMP-XXXX) o cliente..." HBox.hgrow="ALWAYS" />
+                    </children>
+                </HBox>
+            </children>
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+        </VBox>
+    </top>
+
+    <!-- TABLA PRINCIPAL DE DATOS (RF2) -->
+    <center>
+        <VBox spacing="10.0" BorderPane.alignment="CENTER">
+            <children>
+                <TableView fx:id="tblOrdenes" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCodigo" prefWidth="120.0" text="Código" />
+                        <TableColumn fx:id="colTipo" prefWidth="130.0" text="Tipo Trabajo" />
+                        <TableColumn fx:id="colCliente" prefWidth="250.0" text="Cliente" />
+                        <TableColumn fx:id="colEstado" prefWidth="140.0" text="Estado" />
+                        <TableColumn fx:id="colValorTotal" prefWidth="140.0" text="Valor Total ($)" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+            </children>
+            <padding>
+                <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+            </padding>
+        </VBox>
+    </center>
+
+    <!-- BARRA INFERIOR DE BOTONES DE ACCIÓN (RF4, RF5, R1) -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="15.0" BorderPane.alignment="CENTER">
+            <children>
+                <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" onAction="#handleAvanzarEstado" styleClass="btn-secondary" text="Avanzar Estado" />
+                <Button fx:id="btnEditarOrden" mnemonicParsing="false" onAction="#handleEditarOrden" styleClass="btn-secondary" text="Editar" />
+                <Button fx:id="btnEliminarOrden" mnemonicParsing="false" onAction="#handleEliminarOrden" styleClass="btn-danger" text="Eliminar" />
+            </children>
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="10.0" />
+            </padding>
+        </HBox>
+    </bottom>
+
+</BorderPane>
