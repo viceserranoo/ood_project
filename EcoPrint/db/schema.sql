@@ -47,3 +47,18 @@ CREATE TABLE AFICHE (
                         CONSTRAINT CHK_TAMANO CHECK(TAMANO IN('A3', 'A2')),
                         CONSTRAINT CHK_ACABADO CHECK(ACABADO IN('Mate', 'Brillante'))
 );
+
+INSERT INTO CLIENTE (ID, CODIGO, NOMBRE, RUT, EMAIL) VALUES
+    (1, 'CLI-0001', 'Camila Rojas', '19.452.810-3', 'camila.rojas@duocuc.cl'),
+    (2, 'CLI-0002', 'Matías Fernández', '18.763.921-K', 'm.fernandez@estudioverde.cl'),
+    (3, 'CLI-0003', 'Javiera Soto', '20.114.509-8', 'jsoto@editorialsur.cl');
+INSERT INTO ORDEN_IMPRESION (ID, CODIGO, CLIENTE_ID, DESCRIPCION, CANTIDAD_COPIAS, ESTADO, TIPO_ORDEN, VALOR_TOTAL) VALUES
+    (1, 'IMP-0001', 1, 'Informe técnico de proyecto', 2, 'Pendiente', 'Documento', 3000.00),
+    (2, 'IMP-0002', 2, 'Afiche promocional feria sustentable', 3, 'En proceso', 'Afiche', 12000.00),
+    (3, 'IMP-0003', 3, 'Manual de identidad corporativa', 4, 'Finalizada', 'Documento', 9000.00);
+INSERT INTO DOCUMENTO (ORDEN_ID, NUM_PAGINAS, MODALIDAD) VALUES
+    (1, 10, 'Color'),
+    (3, 45, 'Blanco y negro');
+INSERT INTO AFICHE (ORDEN_ID, TAMANO, ACABADO) VALUES
+    (2, 'A2', 'Brillante'),
+    (4, 'A3', 'Mate');
